@@ -1,12 +1,14 @@
-# FocusRoute Studio — v0.1.0 開発版
+# FocusRoute Studio — 実ブラウザ検証済み
 
-[開発ZIPを入手](FocusRouteStudio-v0.1.0-dev.zip) · [SHA-256](FocusRouteStudio-v0.1.0-dev.zip.sha256)
+[検証済みZIPを入手](FocusRouteStudio-v0.1.0-dev.zip) · [SHA-256](FocusRouteStudio-v0.1.0-dev.zip.sha256)
 
 [English](README.en.md) · [MIT](LICENSE)
 
 **画面切替のキーボード経路を、フォーカスの行き先まで設計・検査する。** 独立ゲーム/制作チームの合成UI設計台。モーダルが重なり、起点ボタンが操作で非表示になると、開閉だけの確認では復帰先の不明な状態が生じます。FocusRouteは宣言した有限のスコープ、表示フラグ、ボタン操作を全到達探索し、問題の最短キー経路、必須操作への経路、修正差分、レビュー・再検証用JSONを提供します。別実装のnative dialog試作で実キーボードを確認する仕組みも含みます。実サイトの検査、一般WCAG適合や支援技術の使いやすさの保証ではありません。
 
-**開発版・実Chromium受入ゲート未達。** Nodeロジック/仮想DOM、独立Python完全グラフ再構築、HTTP、576状態の独立組合せ数検査を確認。dot cloudには実行可能なChromium本体がなく、実ブラウザ脚本はexit77。native HTML dialog試作runnerは実DOMのfocusを扱う独立実装ですが、実キー104遷移、実IndexedDB、実画面幅/アクセシブル名称等はまだ未確認です。公式無料標準GitHub Actionsの再現用workflowを同梱。目視・物理スマホ・他ブラウザ・実スクリーンリーダーも未検証です。
+**正式検証済み成果物。** [GitHub Actions 実Chromium合格](https://github.com/Masanori-Spec/focus-route-studio/actions/runs/52306142141)（[合格job](https://github.com/Masanori-Spec/focus-route-studio/actions/runs/52306142141/job/161764860317)、commit a9945a9f6b4372ba5f43287736ae560cbbc08909）。Chromium 151.0.7922.34で11受入ブロック、native HTML dialogの全104辺/28状態・768実focus/状態比較、56画面幅/言語/経路と14 accessible name、実IndexedDB復元/競合、独立検証、外部通信試行0/送信0・page error 0。これはモデル内の合成ケース。撮影画像の手動目視、物理スマホ、他ブラウザ、実スクリーンリーダーと一般WCAG適合は未検証です。
+
+配布物は合格した同一ZIP（ファイル名と同梱版表記は v0.1.0-dev のまま）を変更せず案内します。92,786 bytes、SHA-256 7c32980ab1599955730eab3ca064d6dffa84112861cc1821f4572e8f92a49dd7、manifest 51件。内部の開発時点のREADME/証跡は歴史的記録として保持し、実CI合格は本リポジトリREADMEと上記runで確認できます。ZIP/workflowの改名や再ビルドによる別成果物はありません。
 
 ## 起動
 
@@ -23,7 +25,7 @@ http://127.0.0.1:8770/ を開く（file://非対応）。日本語既定、右�
 3. 基準版比較で初期モデルを保存。画面・復帰先 → editorのfallbackに summary、details-dialogのfallbackに close-editor を設定して各保存。起点がまだ表示中なら起点に戻り、消えた場合だけ明示fallbackへ。修復後MODEL_SAFE、28状態・104遷移・全9目的到達。基準版差分に2スコープ変更。操作画面で recover の操作後focus edit を外すと、自分自身が非表示になり観測モデルは再び保留。値を元に戻せます。
 4. スコープ初期focusや表示フラグ、Tab循環、Escape、可視条件とボタン動作 noop/open/close/set を構造化編集。新しいscope/control/flagや目的の変更は設定の全宣言JSONを使用し、重複key・範囲超過・参照不一致を保留。必須操作への最短キー経路を閲覧。状態番号で有効辺を個別表示。
 5. レビュー・配布で対象範囲、モデルの全到達検査、試作引渡しの3項目を理由付き確認。完全なMODEL_SAFEかつ現hashが一致したときだけ試作シナリオJSONとレビュー済証拠が出力可能。診断・レビュー・シナリオは別実装Pythonで検証可能。実アプリテスト済みと認定する機構ではありません。
-6. 同梱 **prototype.html**（制作用画面の「実DOM試作」リンク）。ダウンロードしたscenario.json を選び Validate→Start。合成ラベル・ボタンを独立native HTML dialog実装として表示、実Tab/Shift+Tab/Enter/Space/Escape、現在focusとスコープ/フラグの観測を表示。F2でテスト初期化、ルートEscapeで終了。受入脚本は修復済みモデルの104辺すべてを実キーと実focusで照合する設計（未達）。
+6. 同梱 **prototype.html**（制作用画面の「実DOM試作」リンク）。ダウンロードしたscenario.json を選び Validate→Start。合成ラベル・ボタンを独立native HTML dialog実装として表示、実Tab/Shift+Tab/Enter/Space/Escape、現在focusとスコープ/フラグの観測を表示。F2でテスト初期化、ルートEscapeで終了。実受入脚本は修復済みモデルの104辺・28状態すべてを実キーと実focus/状態で照合（768比較合格）。
 7. 設定でバックアップ、検証済の直前版/別contextへの復元、2タブ競合時の未保存退避。モデル変更でレビューをstale、厳密に元世界へ戻すと同じレビューhashが再結合。
 
 ## 技術と保証範囲
@@ -40,7 +42,7 @@ http://127.0.0.1:8770/ を開く（file://非対応）。日本語既定、右�
 - Node17テスト（最短反例/復帰/Tab/Escape/可視close/初期・post-focus欠落、検索上限、厳格参照、stale、改変、保存競合、日英7画面の仮想DOM）。
 - 独立Python 52合成packet（21 MODEL_SAFE/31 BLOCKED，診断43/レビュー済9）、1,707状態・6,072検査遷移・5,845有効辺・138代表問題、全出力一致。整合SHAで改変した辺も拒否。例の固定時刻出力は2回生成一致。
 - 6独立flagの合成性能：64割当て×（root 7 controls + child2）=576状態、64×(7×3+2×4)=1,856キー辺、全14必須操作到達。独立Pythonと一致。観測Node 23ms探索/86ms packet、224,702B（機器/入力に依存）。
-- HTTP19ファイル exact bytes + CSP/Referrer/DNS/Content-Type、実Chromium未達。11実チェック（閉塞/修復、動的条件、strict editor、出力検証、native DOM全104辺/28状態・Space・root終了、stale、実復元/競合、56画面幅/言語/ルート・14 accessible name、576状態browser packet）、外部0/error0要求。未実行結果を合格扱いしない。
+- HTTP19ファイル exact bytes + CSP/Referrer/DNS/Content-Type。上記実Chromiumで11ブロック全合格：閉塞・最短経路、両fallback修復、動的初期focusと消えるcontrolの問題・修復、厳密JSON拒否とdraft保持、3レビュー・実出力・独立Python・整合済hash改変拒否、独立native DOM全104辺/28状態・768比較・実アクセシブルラベル、Space・root終了・改変シナリオ拒否、stale、実IndexedDB復元/競合、320/390/768/1440×7画面×2言語の56検証（ルートoverflow非隠蔽、内容幅一致）と14 accessible name、キーボードで表到達。576状態/1856辺/14目的の実browser proofを独立照合、解析10ms・packet28ms、224,702B（特定合成例、速度保証なし）。外部試行/送信/page errorすべて0。
 
     node --test tests/*.test.js
     python3 tools/check_independent.py
@@ -51,7 +53,7 @@ http://127.0.0.1:8770/ を開く（file://非対応）。日本語既定、右�
 
     FOCUSROUTE_CHROMIUM=/path/to/chromium python3 tests/browser_e2e.py --out /tmp/focusroute-browser
 
-[公式無料標準CI](.github/workflows/browser-ci.yml)は公開repoのみUbuntu24.04、contents:read、20分timeout、cache/artifact/有料runnerなし、開発ZIP名とSHA・全manifest・root/同梱workflow一致を検証して実行。現段階では全実ブラウザ受入未達。
+[公式無料標準CI](.github/workflows/browser-ci.yml)は公開repoのみUbuntu24.04、contents:read、20分timeout、cache/artifact/有料runnerなし、開発ZIP名とSHA・全manifest・root/同梱workflow一致を検証して実行。上記runにて全実ブラウザ受入合格。
 
 ## 制約
 
